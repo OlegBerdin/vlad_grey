@@ -20,6 +20,7 @@ async function start(){
   const {songs,bounds}=data
   document.body.style.setProperty('--logo','url('+data.logo+')')
   $('cover').src=data.hero
+  $('fireworks').src=data.fireworks
   $('video').href=data.video
   for(const [name,url] of Object.entries(data.contacts))add($('links'),'a',name+' ↗').href=url
   const group=i=>i<0||i>3?songs:songs.slice(bounds[i],bounds[i+1])
@@ -27,7 +28,7 @@ async function start(){
     const button=add($('cards'),'button',''),image=add(button,'img','')
     image.alt=p.name
     image.loading=i<4?'eager':'lazy'
-    image.src=p.image
+    image.src=p.image+'?v=2'
     button.onclick=()=>{
       $('title').textContent=p.name
       $('description').textContent=p.desc
