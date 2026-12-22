@@ -21,7 +21,7 @@ async function start(){
   document.body.style.setProperty('--logo','url('+data.logo+')')
   $('cover').src=data.hero
   $('fireworks').src=data.fireworks
-  $('video').href=$('rutube').href=data.video
+  $('rutube').href=data.video
   $('clip').src=data.video.replace('/video/','/play/embed/').replace(/\/$/,'')
   window.addEventListener('blur',()=>{
     if(document.activeElement===$('clip')) $('audio').pause()
