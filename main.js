@@ -21,7 +21,11 @@ async function start(){
   document.body.style.setProperty('--logo','url('+data.logo+')')
   $('cover').src=data.hero
   $('fireworks').src=data.fireworks
-  $('video').href=data.video
+  $('video').href=$('rutube').href=data.video
+  $('clip').src=data.video.replace('/video/','/play/embed/').replace(/\/$/,'')
+  window.addEventListener('blur',()=>{
+    if(document.activeElement===$('clip')) $('audio').pause()
+  })
   for(const [name,url] of Object.entries(data.contacts))add($('links'),'a',name+' ↗').href=url
   const group=i=>i<0||i>3?songs:songs.slice(bounds[i],bounds[i+1])
   data.parties.forEach((p,i)=>{
