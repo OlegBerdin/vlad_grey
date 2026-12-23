@@ -26,7 +26,12 @@ async function start(){
   window.addEventListener('blur',()=>{
     if(document.activeElement===$('clip')) $('audio').pause()
   })
-  for(const [name,url] of Object.entries(data.contacts))add($('links'),'a',name+' ↗').href=url
+  for(const [name,url] of Object.entries(data.contacts)){
+    const link=add($('links'),'a',name+' ↗')
+    link.href=url
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+  }
   const group=i=>i<0||i>3?songs:songs.slice(bounds[i],bounds[i+1])
   data.parties.forEach((p,i)=>{
     const button=add($('cards'),'button',''),image=add(button,'img','')
